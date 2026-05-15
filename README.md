@@ -1,7 +1,7 @@
-# EPCID — Early Pediatric Critical Illness Detection
+# HealthForesee — Early Insights. Better Tomorrows.
 
 <div align="center">
-  <img src="frontend/public/icons/icon-512x512.svg" alt="EPCID Logo" width="120" />
+  <img src="frontend/public/logo.jpg" alt="HealthForesee Logo" width="120" />
   
   ### **Agentic AI Platform for Pediatric Health Monitoring**
   
@@ -99,20 +99,20 @@ The missing piece is an intelligent system that understands **age-specific pedia
 
 ## 💡 Our Solution
 
-**EPCID** (Early Pediatric Critical Illness Detection) is an **agentic AI platform** that bridges the critical gap between a parent's first concern and a clinician's expert assessment. It detects signs of serious illness in children **before** they become critical emergencies — turning every parent's phone into a pediatric triage station.
+**HealthForesee** (Early Insights. Better Tomorrows.) is an **agentic AI platform** that bridges the critical gap between a parent's first concern and a clinician's expert assessment. It detects signs of serious illness in children **before** they become critical emergencies — turning every parent's phone into a pediatric triage station.
 
-### How EPCID Solves Each Problem
+### How HealthForesee Solves Each Problem
 
-| Problem | How EPCID Addresses It |
+| Problem | How HealthForesee Addresses It |
 |---------|----------------------|
-| **75% of critical deteriorations have early warning signs** | EPCID implements validated **Phoenix Sepsis Criteria** (2024) algorithms that flag the exact physiological patterns clinicians look for — but 24/7, with no shift changes |
-| **62% of parents delay because of uncertainty** | A parent can **talk to EPCID** at 2 AM via natural voice conversation, describe symptoms, show a rash on camera, and get an immediate 4-tier triage recommendation: go back to sleep, call the pediatrician tomorrow, go to urgent care today, or seek emergency care now |
-| **48% of symptom checkers miss critical pediatric conditions** | Every assessment is **age-adjusted** — EPCID knows a heart rate of 160 is normal in a 2-month-old but alarming in a 10-year-old, and that any fever ≥100.4°F in an infant under 3 months is a medical emergency regardless of other symptoms |
-| **ER visits cost $1,200–$2,400 per visit** | By providing reliable triage guidance, EPCID helps parents make informed decisions — reducing unnecessary ER trips for low-acuity illnesses while ensuring truly critical cases are escalated immediately |
+| **75% of critical deteriorations have early warning signs** | HealthForesee implements validated **Phoenix Sepsis Criteria** (2024) algorithms that flag the exact physiological patterns clinicians look for — but 24/7, with no shift changes |
+| **62% of parents delay because of uncertainty** | A parent can **talk to HealthForesee** at 2 AM via natural voice conversation, describe symptoms, show a rash on camera, and get an immediate 4-tier triage recommendation: go back to sleep, call the pediatrician tomorrow, go to urgent care today, or seek emergency care now |
+| **48% of symptom checkers miss critical pediatric conditions** | Every assessment is **age-adjusted** — HealthForesee knows a heart rate of 160 is normal in a 2-month-old but alarming in a 10-year-old, and that any fever ≥100.4°F in an infant under 3 months is a medical emergency regardless of other symptoms |
+| **ER visits cost $1,200–$2,400 per visit** | By providing reliable triage guidance, HealthForesee helps parents make informed decisions — reducing unnecessary ER trips for low-acuity illnesses while ensuring truly critical cases are escalated immediately |
 
-### What Makes EPCID Different?
+### What Makes HealthForesee Different?
 
-| Feature | Traditional Apps | **EPCID** |
+| Feature | Traditional Apps | **HealthForesee** |
 |---------|-----------------|-----------|
 | **Interaction** | Text forms | **Voice-first** via Gemini Live API |
 | **Visual Assessment** | Upload photos → wait | **Real-time camera** during voice call |
@@ -127,7 +127,7 @@ The missing piece is an intelligent system that understands **age-specific pedia
 
 > *A parent with a sick child at 2 AM doesn't want to type. They want to **talk** to someone who understands.*
 
-EPCID uses the **Gemini Live API** to create a fundamentally new kind of health interaction — a real-time, multimodal conversation where a parent can simultaneously:
+HealthForesee uses the **Gemini Live API** to create a fundamentally new kind of health interaction — a real-time, multimodal conversation where a parent can simultaneously:
 - **Speak naturally** about symptoms while holding their child — no typing, no menus
 - **Show rashes, injuries, or skin changes** via camera and get immediate visual assessment
 - **Interrupt** the AI mid-sentence (barge-in) just like a real phone call
@@ -289,7 +289,7 @@ sequenceDiagram
     participant N as ⚡ Next.js API
     participant L as 🎙️ Gemini Live API
 
-    P->>B: Taps "Talk to EPCID"
+    P->>B: Taps "Talk to HealthForesee"
     B->>N: POST /api/voice-session
     N-->>B: API key + model config
     B->>L: ai.live.connect(gemini-2.5-flash-native-audio-preview)
@@ -317,7 +317,7 @@ sequenceDiagram
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    EPCID Agent Orchestrator                      │
+│                    HealthForesee Agent Orchestrator                      │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐           │
@@ -443,7 +443,7 @@ async function chatWithGemini(messages: Message[]): Promise<string> {
     model: 'gemini-2.5-flash',
     contents: [
       { role: 'user', parts: [{ text: PEDIATRIC_SYSTEM_PROMPT }] },
-      { role: 'model', parts: [{ text: 'I am the EPCID Assistant...' }] },
+      { role: 'model', parts: [{ text: 'I am the HealthForesee Assistant...' }] },
       ...messages.map(msg => ({
         role: msg.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: msg.content }],
@@ -701,7 +701,7 @@ You'll need two terminal windows to run both the frontend and backend simultaneo
 **Terminal 1: Start the Backend (FastAPI)**
 ```bash
 # Navigate to the project root
-cd EPCID
+cd HealthForesee
 
 # Create and activate virtual environment
 python -m venv venv
